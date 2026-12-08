@@ -8,15 +8,14 @@ Shape {
   preferredRendererType: Shape.CurveRenderer
 
   property real inset: 4
-  property real strokeWidth: 1.4
-  property color color: Theme.highlight
+  property real borderWidth: 1.4
+  property color color: Theme.flushPink
   property var dashStyle: [4, 2]
-  property real radius: 2
 
   ShapePath {
-    fillColor: Theme.transparent
-    strokeColor: Theme.highlight
-    strokeWidth: root.strokeWidth
+    fillColor: Theme.seeThroughMagic
+    strokeColor: root.color
+    strokeWidth: root.borderWidth
     strokeStyle: ShapePath.DashLine
     dashPattern: root.dashStyle
 
@@ -25,7 +24,6 @@ Shape {
       y: root.inset
       height: root.height - root.inset * 2
       width: root.width - root.inset * 2
-      radius: root.radius
     }
   }
 }
