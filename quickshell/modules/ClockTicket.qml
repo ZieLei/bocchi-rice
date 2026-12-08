@@ -7,8 +7,20 @@ import qs.components
 Item {
   id: root
 
+  readonly property real restTilt: -4
+  readonly property real shadowTilt: -5.65
+  readonly property point shadowOffset: Qt.point(7, 9)
+
+  readonly property real meetX: shadowOffset.x / 2
+  readonly property real meetY: shadowOffset.y / 2
+  readonly property real meetTilt: (restTilt + shadowTilt) / 2
+
+  property real sink: tap.pressed ? 1 : 0
+
   implicitWidth: ticket.width
   implicitHeight: ticket.height
+
+  scale: tap.pressed ? 1.0 : (hover.hovered ? 1.03 : 1.0)
 
   Rectangle {
     id: ticket
@@ -16,13 +28,14 @@ Item {
     antialiasing: true
 
     z: 1
+    x: root.lerp(0, root.meetX, root.sink)
+    y: root.lerp(0, root.meetY, root.sink)
+    rotation: root.lerp(root.restTilt, root.meetTilt, root.sink)
 
     property int padding: 14
 
     implicitWidth: 170
     implicitHeight: 55
-
-    rotation: -4.07
 
     color: Theme.fluffWhite
 
@@ -167,17 +180,14 @@ Item {
     antialiasing: true
 
     z: 0
+    x: root.lerp(root.shadowOffset.x, root.meetX, root.sink)
+    y: root.lerp(root.shadowOffset.y, root.meetY, root.sink)
+    rotation: root.lerp(root.shadowTilt, root.meetTilt, root.sink)
 
     implicitWidth: ticket.width
     implicitHeight: ticket.height
-    anchors.top: root.top
-    anchors.topMargin: 9
-    anchors.horizontalCenter: root.horizontalCenter
-    anchors.horizontalCenterOffset: 7
 
     color: Theme.somethingBrown
-
-    rotation: -5.65
   }
 
   Star {
@@ -213,15 +223,42 @@ Item {
     readonly property int duration: 5000
 
     NumberAnimation {
-      to: 2
+      to: 5
       duration: animation.duration
       easing.type: Easing.InOutSine
     }
 
     NumberAnimation {
-      to: -2
+      to: -5
       duration: animation.duration
       easing.type: Easing.InOutSine
     }
+  }
+
+  Behavior on scale {
+    NumberAnimation {
+      duration: 300
+      easing.type: Easing.OutCubic
+    }
+  }
+
+  function lerp(a: real, b: real, t: real): real {
+    return a + (b - a) * t;
+  }
+
+  Behavior on sink {
+    NumberAnimation {
+      duration: 300
+      easing.type: Easing.OutBack
+    }
+  }
+
+  HoverHandler {
+    id: hover
+    cursorShape: Qt.PointingHandCursor
+  }
+
+  TapHandler {
+    id: tap
   }
 }
