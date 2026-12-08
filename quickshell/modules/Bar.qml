@@ -23,7 +23,7 @@ Scope {
           left: true
           right: true
         }
-        implicitHeight: 64
+        implicitHeight: 74
         color: "transparent"
 
         property int margin: 12
