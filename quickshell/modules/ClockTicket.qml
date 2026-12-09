@@ -78,7 +78,7 @@ Item {
         text: Time.hour
       }
       Text {
-        color: Theme.somethingBrown
+        color: Theme.flushPink
         font.family: clock.fontFamily
         font.weight: clock.fontWeight
         font.pixelSize: clock.fontSize

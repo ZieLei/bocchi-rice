@@ -41,15 +41,12 @@ Scope {
           }
         }
 
-        Rectangle {
+        WorkspaceBar {
           id: leftIsland
           anchors.left: parent.left
           anchors.top: parent.top
           anchors.leftMargin: win.margin
           anchors.topMargin: win.margin
-          width: 300
-          height: 40
-          color: "pink"
         }
 
         ClockTicket {
