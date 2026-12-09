@@ -54,6 +54,8 @@ Item {
   ]
 
   property Item activeWorkspace: null
+  readonly property real decagonRotationIdle: 3.0
+  readonly property real decagonRotationActive: 10.0
 
   implicitWidth: bar.width
   implicitHeight: bar.height
@@ -112,7 +114,7 @@ Item {
         Text {
           font.family: Theme.fontFamily
           font.pixelSize: rectangle.textSize
-          font.weight: Font.Bold
+          font.weight: Font.Black
           color: Theme.somethingBrown
 
           scale: rectangle.isActive ? 1.1 : 1.0
@@ -164,12 +166,38 @@ Item {
     }
   }
 
+  Image {
+    z: 2
+
+    readonly property int size: 40
+
+    source: "../assets/bocchi-chibi.png"
+
+    anchors.verticalCenter: decagon.verticalCenter
+    anchors.horizontalCenter: decagon.horizontalCenter
+    width: size
+    height: size
+
+    fillMode: Image.PreserveAspectFit
+    smooth: true
+
+    layer.enabled: true
+    layer.effect: MultiEffect {
+      shadowEnabled: true
+      shadowColor: Theme.somethingBrown
+      shadowBlur: 0.5
+      shadowOpacity: 0.2
+    }
+  }
+
   Decagon {
     id: decagon
 
+    property real spinSpeed: hoverDecagon.hovered ? root.decagonRotationActive : root.decagonRotationIdle
+
     z: 1
 
-    size: 0.8
+    size: hoverDecagon.hovered ? 0.82 : 0.8
     color: Theme.fluffWhite
 
     anchors.verticalCenter: root.verticalCenter
@@ -178,6 +206,29 @@ Item {
     dashed: true
     dashInset: 3
     dashWidth: 1
+
+    HoverHandler {
+      id: hoverDecagon
+      cursorShape: Qt.PointingHandCursor
+    }
+
+    Behavior on spinSpeed {
+      NumberAnimation {
+        duration: 400
+      }
+    }
+
+    Behavior on size {
+      NumberAnimation {
+        duration: 300
+        easing.type: Easing.OutCubic
+      }
+    }
+
+    FrameAnimation {
+      running: true
+      onTriggered: decagon.rotation = (decagon.rotation + decagon.spinSpeed * frameTime) % 360
+    }
   }
 
   Rectangle {
@@ -220,10 +271,30 @@ Item {
     z: -1
     x: 5
 
-    size: 0.8
+    property real spinSpeed: hoverDecagon.hovered ? root.decagonRotationActive : root.decagonRotationIdle
+
+    size: hoverDecagon.hovered ? 0.82 : 0.8
     color: Theme.somethingBrown
 
     anchors.verticalCenter: root.verticalCenter
     anchors.verticalCenterOffset: 10
+
+    Behavior on spinSpeed {
+      NumberAnimation {
+        duration: 400
+      }
+    }
+
+    Behavior on size {
+      NumberAnimation {
+        duration: 300
+        easing.type: Easing.OutCubic
+      }
+    }
+
+    FrameAnimation {
+      running: true
+      onTriggered: decagonShadow.rotation = (decagonShadow.rotation + decagonShadow.spinSpeed * frameTime) % 360
+    }
   }
 }
