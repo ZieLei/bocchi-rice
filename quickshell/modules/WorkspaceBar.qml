@@ -79,8 +79,9 @@ Item {
 
     Behavior on x {
       SpringAnimation {
-        spring: 5
-        damping: 0.3
+        // Tried to do something here idk I feel like Im doing more than necessary but oh well
+        spring: 4
+        damping: (Hyprland.focusedWorkspace?.id === 1 || Hyprland.focusedWorkspace?.id === 10) ? 0.4 : 0.3
       }
     }
   }
