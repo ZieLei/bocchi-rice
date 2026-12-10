@@ -1,0 +1,3 @@
+nvim lazyvim styling 
+fastfetch graphic thingy is still using the caelestia one
+

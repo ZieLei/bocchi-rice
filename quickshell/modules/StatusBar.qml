@@ -1,0 +1,93 @@
+pragma ComponentBehavior: Bound
+import Quickshell
+import QtQuick
+import QtQuick.Effects
+import QtQuick.Layouts
+import Qt5Compat.GraphicalEffects
+import qs.services
+import qs.components
+
+Item {
+  id: root
+
+  readonly property int barWidth: 400
+  readonly property int barHeight: 55
+  readonly property int barPadding: 10
+
+  implicitWidth: barWidth
+  implicitHeight: barHeight
+
+  Rectangle {
+    id: bar
+
+    z: 1
+
+    antialiasing: true
+
+    width: root.barWidth
+    height: root.barHeight
+    color: Theme.fluffWhite
+    rotation: -1.28
+
+    Rectangle {
+      id: redLine
+
+      antialiasing: true
+
+      anchors.left: bar.left
+      anchors.leftMargin: 20
+      width: 2
+      height: root.barHeight
+      color: Theme.crushRed
+    }
+
+    Text {
+
+      text: "80"
+
+      anchors.right: bar.right
+      anchors.verticalCenter: bar.verticalCenter
+
+      font.family: Theme.fontPencil
+      font.pixelSize: 20
+      color: Theme.somethingBrown
+    }
+
+    Repeater {
+      id: repeater
+      model: 5
+
+      readonly property int barWidth: root.barWidth
+
+      delegate: Rectangle {
+        required property int index
+
+        y: (index + 1) * bar.height / (repeater.count + 1)
+
+        antialiasing: true
+
+        width: repeater.barWidth
+        height: 1
+        color: Theme.somethingBrown
+        opacity: 0.2
+      }
+    }
+  }
+
+  Rectangle {
+    id: barShadow
+
+    z: 0
+
+    antialiasing: true
+
+    anchors.verticalCenter: bar.verticalCenter
+    anchors.horizontalCenter: bar.horizontalCenter
+    anchors.horizontalCenterOffset: -10
+    anchors.verticalCenterOffset: 10
+    width: root.barWidth
+    height: root.barHeight
+    color: Theme.somethingBrown
+    rotation: -0.3
+  }
+}

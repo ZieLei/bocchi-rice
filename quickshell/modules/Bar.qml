@@ -56,15 +56,12 @@ Scope {
           anchors.topMargin: win.margin
         }
 
-        Rectangle {
+        StatusBar {
           id: rightIsland
           anchors.right: parent.right
           anchors.top: parent.top
           anchors.rightMargin: win.margin
           anchors.topMargin: win.margin
-          width: 300
-          height: 40
-          color: "lightblue"
         }
       }
     }
