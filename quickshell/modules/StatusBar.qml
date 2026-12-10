@@ -41,16 +41,43 @@ Item {
       color: Theme.crushRed
     }
 
-    Text {
-
-      text: "80"
-
+    Row {
       anchors.right: bar.right
+      anchors.rightMargin: 10
       anchors.verticalCenter: bar.verticalCenter
 
-      font.family: Theme.fontPencil
-      font.pixelSize: 20
-      color: Theme.somethingBrown
+      spacing: 20
+
+      WifiDoodle {
+        size: 0.2
+      }
+
+      Row {
+        id: row
+
+        readonly property int textSize: 22
+        readonly property string fontFamily: Theme.fontPencil
+        readonly property color color: Theme.somethingBrown
+
+        spacing: 5
+
+        Text {
+          id: battery
+          text: Battery.batteryPercentage
+
+          font.family: row.fontFamily
+          font.pixelSize: row.textSize
+          color: row.color
+        }
+        Text {
+          id: percent
+          text: "%"
+
+          font.family: row.fontFamily
+          font.pixelSize: row.textSize
+          color: row.color
+        }
+      }
     }
 
     Repeater {
