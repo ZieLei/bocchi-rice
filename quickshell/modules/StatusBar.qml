@@ -10,7 +10,7 @@ import qs.components
 Item {
   id: root
 
-  readonly property int barWidth: 400
+  readonly property int barWidth: 220
   readonly property int barHeight: 55
   readonly property int barPadding: 10
 
@@ -47,6 +47,14 @@ Item {
       anchors.verticalCenter: bar.verticalCenter
 
       spacing: 20
+
+      VolumeDoodle {
+        size: 0.19
+      }
+
+      BluetoothDoodle {
+        size: 0.15
+      }
 
       WifiDoodle {
         size: 0.2

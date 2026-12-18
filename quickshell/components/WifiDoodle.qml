@@ -4,6 +4,7 @@ import QtQuick.Shapes
 import qs.services
 
 Shape {
+  // TODO:states for no internet, ethernet, not connected and wifi off
   id: root
   preferredRendererType: Shape.CurveRenderer
 
